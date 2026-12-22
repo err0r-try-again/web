@@ -1156,3 +1156,359 @@ ul.marker-styled li::marker {
     font-size: 1.7rem;
   }
 }
+
+/* ==========================================================================
+   Лаба 4 — Стили для печати (@media print)
+   Минимизация лишнего вывода, экономия краски, контроль разрывов страниц
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  /* 1. Сброс фонов, теней и переход на контрастную черно-белую палитру */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  body {
+    display: block;
+    min-height: auto;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #000000 !important;
+  }
+
+  a:link,
+  a:visited,
+  a:hover,
+  a:active {
+    color: #000000 !important;
+    text-decoration: none;
+  }
+
+  /* 2. Показ URL у внешних ссылок после текста (для бумажной версии) */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444444;
+    word-break: break-all;
+  }
+
+  .brand-link::after,
+  a[href^="#"]::after,
+  a[href^="mailto:"]::after,
+  a[href^="tel:"]::after {
+    content: "";
+  }
+
+  /* 3. Скрытие интерактивных и навигационных элементов, не нужных на бумаге */
+  .main-nav,
+  .header-actions,
+  .subscribe-card,
+  .form-actions,
+  .btn,
+  .footer-col:nth-child(2),
+  .footer-col:nth-child(3) {
+    display: none !important;
+  }
+
+  /* 4. Контейнер и шапка на всю ширину листа */
+  .container {
+    max-width: 100%;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .site-header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }
+
+  .header-top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .header-date {
+    flex-basis: auto;
+    color: #000000;
+    font-size: 9pt;
+  }
+
+  .header-city {
+    color: #000000;
+  }
+
+  .header-brand {
+    flex-grow: 0;
+    text-align: right;
+  }
+
+  .brand-logo {
+    height: 36pt;
+  }
+
+  /* 5. Одноколоночный поток для контентных секций и форм */
+  .site-main,
+  .form-main {
+    padding-top: 8pt;
+    padding-bottom: 12pt;
+  }
+
+  .lead-section,
+  .form-layout,
+  .form-row,
+  .cards-wrapper,
+  .footer-grid {
+    display: block;
+  }
+
+  .lead-section {
+    padding-bottom: 16pt;
+    border-bottom: 1px solid #000000;
+  }
+
+  .lead-badge {
+    position: static;
+    display: inline-block;
+    border: 1px solid #000000;
+    color: #000000;
+    padding: 2pt 6pt;
+    margin-bottom: 6pt;
+    font-size: 8pt;
+  }
+
+  .lead-title {
+    margin-top: 4pt;
+    margin-bottom: 10pt;
+    font-size: 18pt;
+    line-height: 1.25;
+  }
+
+  .lead-intro {
+    font-size: 11.5pt;
+    color: #000000;
+    margin-bottom: 12pt;
+  }
+
+  .lead-intro::first-line {
+    color: #000000;
+  }
+
+  .lead-text::first-letter {
+    color: #000000;
+    font-size: 2.8rem;
+  }
+
+  .sidebar-news {
+    margin-top: 16pt;
+    min-width: 0;
+    gap: 12pt;
+  }
+
+  .sidebar-heading {
+    font-size: 13pt;
+    border-bottom: 1.5pt solid #000000;
+  }
+
+  .news-time {
+    border: 1px solid #666666;
+    color: #000000;
+    padding: 1pt 4pt;
+  }
+
+  /* 6. Изображения и карточки материалов */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .lead-figure {
+    border: 1px solid #999999;
+    margin: 12pt 0;
+  }
+
+  .lead-image {
+    height: auto;
+    max-height: 240pt;
+    min-height: 0;
+  }
+
+  .lead-caption {
+    color: #333333;
+    border-top: 1px solid #999999;
+  }
+
+  .topics-grid {
+    padding-top: 16pt;
+  }
+
+  .section-title {
+    font-size: 14pt;
+    border-bottom: 1.5pt solid #000000;
+    margin-bottom: 12pt;
+  }
+
+  .news-card,
+  .quote-card {
+    border: 1px solid #999999;
+    border-radius: 0;
+    margin-bottom: 12pt;
+    overflow: visible;
+  }
+
+  .card-image-wrap {
+    height: auto;
+    max-height: 160pt;
+  }
+
+  .card-img {
+    max-height: 160pt;
+    object-fit: cover;
+  }
+
+  .card-tag,
+  .card-inline-tag {
+    position: static;
+    display: inline-block;
+    border: 1px solid #000000;
+    color: #000000;
+    font-size: 8pt;
+    margin: 6pt 0 0 12pt;
+  }
+
+  .card-inline-tag {
+    margin: 0 0 6pt 0;
+  }
+
+  .card-excerpt {
+    color: #222222;
+  }
+
+  .card-meta {
+    color: #444444;
+    border-top: 1px solid #cccccc;
+  }
+
+  .featured-quote {
+    color: #000000;
+  }
+
+  .featured-quote::before {
+    color: #555555;
+  }
+
+  /* 7. Форма регистрации в печатной версии */
+  .registration-form {
+    border: 1px solid #999999;
+    border-radius: 0;
+    padding: 16pt;
+    margin-bottom: 16pt;
+  }
+
+  .form-fieldset {
+    border: 1px solid #999999;
+    border-radius: 0;
+    padding: 12pt;
+    margin-bottom: 12pt;
+  }
+
+  .form-legend,
+  .info-card-title {
+    color: #000000;
+    border-bottom-color: #000000;
+  }
+
+  .form-control,
+  .input-text {
+    border: 1px solid #666666;
+    color: #000000;
+  }
+
+  .form-control:required {
+    border-left: 2px solid #000000;
+  }
+
+  .field-hint {
+    color: #444444;
+  }
+
+  .info-card {
+    border: 1px solid #999999;
+    border-radius: 0;
+    padding: 12pt;
+  }
+
+  .benefits-list li::before {
+    color: #000000;
+  }
+
+  /* 8. Подвал — возвращаем темный логотип и черный текст */
+  .site-footer {
+    border-top: 2px solid #000000;
+    color: #000000 !important;
+    padding-top: 12pt;
+    padding-bottom: 0;
+    margin-top: 16pt;
+  }
+
+  .footer-logo img {
+    filter: none !important;
+    max-width: 120pt;
+    margin-bottom: 6pt;
+  }
+
+  .footer-title,
+  .footer-desc,
+  .footer-copy,
+  .footer-contacts,
+  .contact-item,
+  .contact-link {
+    color: #000000 !important;
+  }
+
+  .footer-col.brand-col {
+    margin-bottom: 10pt;
+  }
+
+  /* 9. Контроль разрывов страниц (висячие строки и неразрывные блоки) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .lead-figure,
+  .news-card,
+  .quote-card,
+  .sidebar-item,
+  .form-fieldset,
+  .info-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

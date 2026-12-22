@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Курсор — информационно-аналитический журнал на базе Bootstrap 5 и шаблона ZenBlog (BootstrapMade).">
+  <title>Курсор — Информационно-аналитический журнал (Лаба 6, ZenBlog)</title>
+
+  <!-- Google Fonts: Inter + EB Garamond (типографика ZenBlog) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Стили темы ZenBlog, адаптированные под журнал «Курсор» -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- ========================================================================
+       БЛОК 1 (из страницы ZenBlog: index.html)
+       Шапка сайта и адаптивное меню Bootstrap Navbar
+       ======================================================================== -->
+  <header class="site-header sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Главная навигация">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#hero">
+          <img src="assets/img/logo.svg" alt="Логотип журнала Курсор">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#hero">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="#posts">Рубрики</a></li>
+            <li class="nav-item"><a class="nav-link" href="#single-post">Статья номера</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">О редакции</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <span class="small text-body-secondary d-none d-xl-inline">
+              <i class="bi bi-calendar3 me-1"></i>17 ноября 2026
+            </span>
+            <a href="#contact" class="btn btn-accent btn-sm px-3">
+              <i class="bi bi-envelope me-1"></i>Связаться
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         БЛОК 1 (из страницы ZenBlog: index.html)
+         Hero Slider — карусель главных новостей дня
+         ====================================================================== -->
+    <section id="hero" class="py-4">
+      <div class="container">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel rounded overflow-hidden shadow-sm"
+             data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="6000">
+              <img src="assets/img/hero-news.jpg" alt="Инновационная лаборатория автономных систем">
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption">
+                <span class="badge bg-danger text-uppercase mb-2">Спецвыпуск · Технологии</span>
+                <h1>Экосистема автономного транспорта: итоги масштабных испытаний</h1>
+                <p class="d-none d-md-block">
+                  Междисциплинарная группа инженеров и урбанистов представила логистическую сеть, объединяющую электробусы и сортировочные центры будущего.
+                </p>
+                <a href="#single-post" class="btn btn-outline-light btn-sm mt-2">
+                  Читать материал <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="6000">
+              <img src="assets/img/economy.png" alt="Графики экономических показателей">
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption">
+                <span class="badge bg-primary text-uppercase mb-2">Экономика</span>
+                <h2>Зелёные облигации и поддержка индустриальных инноваций</h2>
+                <p class="d-none d-md-block">
+                  Объём размещения ответственных финансовых инструментов в текущем квартале показал устойчивый прирост.
+                </p>
+                <a href="#posts" class="btn btn-outline-light btn-sm mt-2">
+                  Перейти к рубрикам <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="carousel-item" data-bs-interval="6000">
+              <img src="assets/img/culture.jpg" alt="Театральная сцена и выставка авангарда">
+              <div class="carousel-overlay"></div>
+              <div class="carousel-caption">
+                <span class="badge bg-warning text-dark text-uppercase mb-2">Культура</span>
+                <h2>Ретроспектива классического авангарда открылась в центральной галерее</h2>
+                <p class="d-none d-md-block">
+                  Более ста архивных полотен, чертежей и эскизов из региональных коллекций объединены в новой экспозиции.
+                </p>
+                <a href="#posts" class="btn btn-outline-light btn-sm mt-2">
+                  Смотреть обзор <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Предыдущий слайд">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Следующий слайд">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 1 (из страницы ZenBlog: index.html)
+         Сетка публикаций и колонка «Тренды дня» (Trending)
+         ====================================================================== -->
+    <section id="posts" class="py-5">
+      <div class="container">
+        <div class="section-header d-flex justify-content-between align-items-end flex-wrap gap-2">
+          <div>
+            <span class="section-badge">Из ZenBlog: index.html</span>
+            <h2>Главные материалы рубрик</h2>
+          </div>
+          <a href="#single-post" class="small text-uppercase fw-semibold accent-link">
+            К главной статье <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="row g-4">
+          <!-- Левая основная сетка карточек -->
+          <div class="col-lg-8">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <article class="card h-100 post-card border-0 shadow-sm">
+                  <img src="assets/img/economy.png" class="card-img-top" alt="Графики экономических показателей">
+                  <div class="card-body d-flex flex-column">
+                    <div class="post-meta mb-2">
+                      <span class="category">Экономика</span>
+                      <span class="mx-1">·</span>
+                      <span>17 ноя 2026</span>
+                    </div>
+                    <h3 class="card-title h4">
+                      <a href="#single-post">Развитие зелёных облигаций и индустриальные инновации</a>
+                    </h3>
+                    <p class="card-text text-body-secondary small flex-grow-1">
+                      Эксперты отмечают повышенный интерес частных и институциональных инвесторов к инфраструктурным проектам устойчивого развития.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top small text-body-secondary">
+                      <span><i class="bi bi-clock me-1"></i>4 мин чтения</span>
+                      <span class="badge text-bg-light">Финансы</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-md-6">
+                <article class="card h-100 post-card border-0 shadow-sm">
+                  <img src="assets/img/culture.jpg" class="card-img-top" alt="Театральная сцена и выставка авангарда">
+                  <div class="card-body d-flex flex-column">
+                    <div class="post-meta mb-2">
+                      <span class="category">Культура</span>
+                      <span class="mx-1">·</span>
+                      <span>16 ноя 2026</span>
+                    </div>
+                    <h3 class="card-title h4">
+                      <a href="#single-post">Ретроспектива классического авангарда в центральной галерее</a>
+                    </h3>
+                    <p class="card-text text-body-secondary small flex-grow-1">
+                      В экспозиции представлено более ста архивных полотен, чертежей и эскизов из крупнейших региональных собраний.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top small text-body-secondary">
+                      <span><i class="bi bi-clock me-1"></i>6 мин чтения</span>
+                      <span class="badge text-bg-light">Афиша</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-12">
+                <article class="card border-0 bg-body-tertiary shadow-sm">
+                  <div class="card-body p-4">
+                    <div class="post-meta mb-2">
+                      <span class="category">Общество</span>
+                      <span class="mx-1">·</span>
+                      <span>15 ноя 2026</span>
+                    </div>
+                    <h3 class="h3 mb-2">
+                      <a href="#single-post">Образовательные кампусы нового типа объединят инженерные школы и городские пространства</a>
+                    </h3>
+                    <p class="text-body-secondary mb-0">
+                      Открытые библиотеки, коворкинги и лаборатории прототипирования станут доступны не только студентам, но и жителям районов в рамках программы развития городской среды.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Trending из ZenBlog index.html -->
+          <aside class="col-lg-4">
+            <div class="trending-box shadow-sm">
+              <div class="trending-header d-flex justify-content-between align-items-center">
+                <h3 class="h4 mb-0">Актуальное сегодня</h3>
+                <i class="bi bi-graph-up-arrow text-danger"></i>
+              </div>
+              <ul class="trending-list">
+                <li>
+                  <span class="trending-number">1</span>
+                  <h3><a href="#single-post">В столичных университетах открылись новые центры квантовых вычислений</a></h3>
+                  <span class="small text-body-secondary">14:30 · Наука</span>
+                </li>
+                <li>
+                  <span class="trending-number">2</span>
+                  <h3><a href="#single-post">Модернизация высокоскоростной транспортной магистрали опережает график</a></h3>
+                  <span class="small text-body-secondary">13:15 · Инфраструктура</span>
+                </li>
+                <li>
+                  <span class="trending-number">3</span>
+                  <h3><a href="#single-post">Учёные-климатологи обнародовали ежегодный доклад по биосфере Арктики</a></h3>
+                  <span class="small text-body-secondary">11:45 · Экология</span>
+                </li>
+                <li>
+                  <span class="trending-number">4</span>
+                  <h3><a href="#single-post">Архитектурный биеннале подводит итоги конкурса урбанистических проектов</a></h3>
+                  <span class="small text-body-secondary">10:00 · Урбанистика</span>
+                </li>
+                <li>
+                  <span class="trending-number">5</span>
+                  <h3><a href="#single-post">Новые стандарты открытых данных в городской логистике</a></h3>
+                  <span class="small text-body-secondary">09:20 · Технологии</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 2 (из страницы ZenBlog: single-post.html)
+         Развёрнутая статья номера, цитата, теги и блок комментариев
+         ====================================================================== -->
+    <section id="single-post" class="py-5 bg-body-tertiary border-top border-bottom">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Из ZenBlog: single-post.html</span>
+          <h2>Статья номера и обсуждение</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <article class="single-article-card p-4 p-md-5 shadow-sm">
+              <div class="post-meta mb-2">
+                <span class="category">Технологии и транспорт</span>
+                <span class="mx-1">·</span>
+                <span>17 ноября 2026</span>
+                <span class="mx-1">·</span>
+                <span>Алексей Смирнов</span>
+              </div>
+
+              <h3 class="display-6 fw-bold mb-3">
+                Отечественные исследователи представили новую концепцию экосистемы автономного транспорта
+              </h3>
+
+              <p class="lead text-body-secondary mb-4">
+                Междисциплинарная группа инженеров и урбанистов завершила серию испытаний беспилотной логистической сети, объединяющей электробусы и сортировочные центры будущего.
+              </p>
+
+              <figure class="figure w-100 mb-4">
+                <img src="assets/img/hero-news.jpg" class="figure-img img-fluid rounded w-100" alt="Комплекс стендовых испытаний">
+                <figcaption class="figure-caption">
+                  Комплекс стендовых испытаний систем навигации нового поколения. Фото: пресс-служба исследовательского центра.
+                </figcaption>
+              </figure>
+
+              <p class="article-dropcap">
+                Разработка базируется на открытых протоколах обмена данными и призвана снизить углеродный след городской инфраструктуры на четверть в течение ближайших пяти лет. Первые тестовые маршруты планируется развернуть в пилотных технопарках уже в первом квартале следующего года.
+              </p>
+
+              <blockquote class="editorial-quote my-4">
+                «Истинный прогресс технологической среды заключается в её гармоничной интеграции с повседневной жизнью человека».
+                <footer class="blockquote-footer mt-2 fs-6 font-sans">Профессор А. В. Смирнов, научный руководитель проекта</footer>
+              </blockquote>
+
+              <p class="mb-4">
+                Отдельное внимание уделено безопасности смешанного движения: все узлы сети работают в едином контуре мониторинга с задержкой передачи телеметрии менее 12 миллисекунд. По оценкам аналитиков, решение позволит разгрузить магистрали в часы пик на 15–18%.
+              </p>
+
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                <span class="small fw-semibold me-1"><i class="bi bi-tags me-1"></i>Теги:</span>
+                <span class="badge rounded-pill text-bg-light border">Автономный транспорт</span>
+                <span class="badge rounded-pill text-bg-light border">Урбанистика</span>
+                <span class="badge rounded-pill text-bg-light border">Экология</span>
+                <span class="badge rounded-pill text-bg-light border">Инновации</span>
+              </div>
+            </article>
+
+            <!-- Комментарии (single-post.html) -->
+            <div class="card border-0 shadow-sm mt-4 p-4">
+              <h4 class="h4 mb-4">Комментарии <span class="badge bg-secondary ms-1">2</span></h4>
+
+              <div class="d-flex gap-3 mb-4">
+                <div class="comment-avatar">МС</div>
+                <div>
+                  <div class="fw-semibold">Мария Соколова <span class="text-body-secondary fw-normal small ms-2">17 ноя 2026, 15:10</span></div>
+                  <p class="mb-0 small text-body-secondary mt-1">
+                    Очень радует, что акцент сделан именно на открытых протоколах. Это ускорит совместимость с существующими городскими сервисами.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 mb-4">
+                <div class="comment-avatar bg-danger">ДК</div>
+                <div>
+                  <div class="fw-semibold">Дмитрий Кузнецов <span class="text-body-secondary fw-normal small ms-2">17 ноя 2026, 16:02</span></div>
+                  <p class="mb-0 small text-body-secondary mt-1">
+                    Интересно, как система поведёт себя зимой при снегопадах и ограниченной видимости лидаров. Будем ждать отчёта с зимних тестов!
+                  </p>
+                </div>
+              </div>
+
+              <hr>
+              <h5 class="h5 mb-3">Оставить комментарий</h5>
+              <div id="commentSuccess" class="alert alert-success d-none" role="alert">
+                <i class="bi bi-check-circle me-1"></i>Спасибо! Ваш комментарий добавлен на модерацию.
+              </div>
+              <form class="needs-validation" data-success-alert="commentSuccess" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="commentName" class="form-label small fw-semibold">Имя</label>
+                    <input type="text" class="form-control" id="commentName" placeholder="Ваше имя" required>
+                    <div class="invalid-feedback">Укажите имя.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="commentEmail" class="form-label small fw-semibold">Email</label>
+                    <input type="email" class="form-control" id="commentEmail" placeholder="name@example.com" required>
+                    <div class="invalid-feedback">Введите корректный email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="commentText" class="form-label small fw-semibold">Сообщение</label>
+                    <textarea class="form-control" id="commentText" rows="3" placeholder="Поделитесь мнением о статье..." required></textarea>
+                    <div class="invalid-feedback">Напишите текст комментария.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-dark btn-sm px-4">
+                      <i class="bi bi-send me-1"></i>Отправить
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Боковая панель статьи -->
+          <aside class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 mb-4">
+              <h4 class="h5 border-bottom pb-2 mb-3">Об авторе</h4>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="author-avatar">АС</div>
+                <div>
+                  <div class="fw-bold">Алексей Смирнов</div>
+                  <div class="small text-body-secondary">Редактор отдела технологий</div>
+                </div>
+              </div>
+              <p class="small text-body-secondary mb-0">
+                Специализируется на транспортных системах, умных городах и прикладной науке. В редакции «Курсора» с 2021 года.
+              </p>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4">
+              <h4 class="h5 border-bottom pb-2 mb-3">Содержание номера</h4>
+              <ul class="list-group list-group-flush small">
+                <li class="list-group-item px-0"><a href="#hero">01. Главная тема недели</a></li>
+                <li class="list-group-item px-0"><a href="#posts">02. Экономика и культура</a></li>
+                <li class="list-group-item px-0"><a href="#single-post">03. Интервью и разбор</a></li>
+                <li class="list-group-item px-0"><a href="#about">04. Редакция журнала</a></li>
+                <li class="list-group-item px-0"><a href="#contact">05. Связь с редакцией</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 3 (из страницы ZenBlog: about.html)
+         О редакции и карточки команды авторов
+         ====================================================================== -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Из ZenBlog: about.html</span>
+          <h2>О редакции и авторах</h2>
+        </div>
+
+        <div class="row g-4 align-items-center mb-5">
+          <div class="col-lg-6">
+            <span class="text-uppercase small fw-semibold text-danger">Наша миссия</span>
+            <h3 class="display-6 fw-bold mt-1 mb-3">Независимая аналитика без информационного шума</h3>
+            <p class="text-body-secondary">
+              «Курсор» — электронное периодическое издание, освещающее ключевые события науки, технологий, экономики и культуры. Мы проверяем факты по первоисточникам и пишем понятно о сложных процессах.
+            </p>
+            <div class="row g-3 mt-3">
+              <div class="col-4">
+                <div class="about-stat">
+                  <div class="h3 fw-bold mb-0">10+</div>
+                  <div class="small text-body-secondary">лет в эфире</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="about-stat">
+                  <div class="h3 fw-bold mb-0">42</div>
+                  <div class="small text-body-secondary">постоянных автора</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="about-stat">
+                  <div class="h3 fw-bold mb-0">1.2M</div>
+                  <div class="small text-body-secondary">читателей в месяц</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6">
+                <img src="assets/img/hero-news.jpg" class="img-fluid rounded shadow-sm" alt="Работа редакции">
+              </div>
+              <div class="col-6">
+                <img src="assets/img/culture.jpg" class="img-fluid rounded shadow-sm" alt="Культурные проекты издания">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 team-card text-center p-4">
+              <div class="author-avatar mx-auto mb-3">ЕВ</div>
+              <h4 class="h5 mb-1">Елена Волкова</h4>
+              <p class="small text-danger fw-semibold mb-2">Главный редактор</p>
+              <p class="small text-body-secondary mb-0">Курирует повестку номера, спецпроекты и стандарты фактчекинга.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 team-card text-center p-4">
+              <div class="author-avatar mx-auto mb-3">АС</div>
+              <h4 class="h5 mb-1">Алексей Смирнов</h4>
+              <p class="small text-danger fw-semibold mb-2">Наука и технологии</p>
+              <p class="small text-body-secondary mb-0">Пишет о транспорте, ИИ и исследовательских лабораториях.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 team-card text-center p-4">
+              <div class="author-avatar mx-auto mb-3">ИП</div>
+              <h4 class="h5 mb-1">Ирина Петрова</h4>
+              <p class="small text-danger fw-semibold mb-2">Экономика</p>
+              <p class="small text-body-secondary mb-0">Анализ рынков, устойчивых финансов и промышленной политики.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 team-card text-center p-4">
+              <div class="author-avatar mx-auto mb-3">МГ</div>
+              <h4 class="h5 mb-1">Максим Громов</h4>
+              <p class="small text-danger fw-semibold mb-2">Культура и общество</p>
+              <p class="small text-body-secondary mb-0">Обозревает выставки, архитектуру и городские инициативы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 4 (из страницы ZenBlog: contact.html)
+         Контактные карточки и форма обратной связи
+         ====================================================================== -->
+    <section id="contact" class="py-5 bg-body-tertiary border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Из ZenBlog: contact.html</span>
+          <h2>Контакты редакции</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="d-flex flex-column gap-3">
+              <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+                  <div>
+                    <div class="fw-bold">Адрес</div>
+                    <div class="small text-body-secondary">107023, г. Москва, Армянский переулок, д. 3</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+                  <div>
+                    <div class="fw-bold">Телефон</div>
+                    <div class="small"><a href="tel:+74951234567" class="text-body-secondary">+7 (495) 123-45-67</a></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                  <div>
+                    <div class="fw-bold">Электронная почта</div>
+                    <div class="small"><a href="mailto:editor@cursor-news.ru" class="text-body-secondary">editor@cursor-news.ru</a></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-clock"></i></div>
+                  <div>
+                    <div class="fw-bold">Часы работы редакции</div>
+                    <div class="small text-body-secondary">Пн–Пт: 09:00 – 19:00 (МСК)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+              <h3 class="h4 mb-3">Написать в редакцию</h3>
+              <div id="contactSuccess" class="alert alert-success d-none" role="alert">
+                <i class="bi bi-check-circle me-1"></i>Сообщение отправлено! Редакция ответит в течение рабочего дня.
+              </div>
+              <form class="needs-validation" data-success-alert="contactSuccess" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label small fw-semibold">Ваше имя</label>
+                    <input type="text" class="form-control" id="contactName" placeholder="Иван Иванов" required>
+                    <div class="invalid-feedback">Пожалуйста, введите имя.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label small fw-semibold">Ваш email</label>
+                    <input type="email" class="form-control" id="contactEmail" placeholder="ivan@example.ru" required>
+                    <div class="invalid-feedback">Укажите корректный email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label small fw-semibold">Тема письма</label>
+                    <input type="text" class="form-control" id="contactSubject" placeholder="Предложение темы для публикации" required>
+                    <div class="invalid-feedback">Введите тему сообщения.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label small fw-semibold">Сообщение</label>
+                    <textarea class="form-control" id="contactMessage" rows="4" placeholder="Текст обращения..." required></textarea>
+                    <div class="invalid-feedback">Напишите текст сообщения.</div>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-accent px-4">
+                      <i class="bi bi-send me-1"></i>Отправить сообщение
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <img src="assets/img/logo.svg" alt="Курсор" class="footer-logo mb-3">
+          <p class="small mb-2">
+            Независимое электронное периодическое издание, освещающее вопросы науки, инноваций, экономики, общества и культуры.
+          </p>
+          <p class="small text-secondary mb-0">&copy; 2026 Сетевое издание «Курсор». Собрано на базе шаблона ZenBlog (BootstrapMade).</p>
+        </div>
+
+        <div class="col-6 col-lg-3 offset-lg-1">
+          <h4 class="h6 text-white text-uppercase mb-3">Разделы страницы</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="#hero">Главная (index.html)</a></li>
+            <li><a href="#posts">Рубрики и тренды (index.html)</a></li>
+            <li><a href="#single-post">Статья номера (single-post.html)</a></li>
+            <li><a href="#about">О редакции (about.html)</a></li>
+            <li><a href="#contact">Контакты (contact.html)</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h4 class="h6 text-white text-uppercase mb-3">Редакция</h4>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><i class="bi bi-geo-alt me-2"></i>Москва, Армянский пер., д. 3</li>
+            <li><i class="bi bi-telephone me-2"></i><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><i class="bi bi-envelope me-2"></i><a href="mailto:editor@cursor-news.ru">editor@cursor-news.ru</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Кнопка «Наверх» -->
+  <button type="button" id="scrollTopBtn" class="btn btn-accent rounded-circle shadow scroll-top-btn" aria-label="Наверх">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Локальный скрипт страницы -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

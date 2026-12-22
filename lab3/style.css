@@ -1,0 +1,768 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  background: linear-gradient(to bottom, #09061a, #1f1949, #24243e);
+}
+
+/* ТУМАННОСТЬ */
+.nebula {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(138, 43, 226, 0.22), transparent 45%),
+    radial-gradient(circle at 75% 25%, rgba(0, 212, 255, 0.16), transparent 40%);
+  animation: nebulaShift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes nebulaShift {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.08) translate(-20px, 15px);
+    opacity: 1;
+  }
+}
+
+/* ЗВЁЗДЫ */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.star-1 { width: 3px; height: 3px; top: 10%; left: 15%; animation-delay: 0s; }
+.star-2 { width: 2px; height: 2px; top: 20%; left: 45%; animation-delay: 0.5s; }
+.star-3 { width: 4px; height: 4px; top: 8%; left: 70%; animation-delay: 1s; }
+.star-4 { width: 2px; height: 2px; top: 25%; left: 85%; animation-delay: 1.5s; }
+.star-5 { width: 3px; height: 3px; top: 15%; left: 30%; animation-delay: 0.3s; }
+.star-6 { width: 2px; height: 2px; top: 30%; left: 55%; animation-delay: 0.8s; }
+.star-7 { width: 3px; height: 3px; top: 5%; left: 90%; animation-delay: 1.2s; }
+.star-8 { width: 2px; height: 2px; top: 18%; left: 5%; animation-delay: 0.6s; }
+.star-9 { width: 3px; height: 3px; top: 38%; left: 12%; animation-delay: 1.4s; }
+.star-10 { width: 4px; height: 4px; top: 12%; left: 58%; animation-delay: 0.9s; }
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* НОВЫЙ ОБЪЕКТ: КОМЕТА */
+.comet {
+  position: absolute;
+  top: 8%;
+  left: -120px;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 14px #7df9ff, 0 0 28px #7df9ff;
+  animation: cometFly 9s linear infinite;
+}
+
+.comet::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 90px;
+  height: 4px;
+  transform: translateY(-50%);
+  background: linear-gradient(to left, rgba(125, 249, 255, 0.9), transparent);
+  border-radius: 4px;
+}
+
+@keyframes cometFly {
+  0% {
+    transform: translate(0, 0) rotate(18deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(120vw, 35vh) rotate(18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(120vw, 35vh) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+/* ПЛАНЕТА С КОЛЬЦОМ И СПУТНИКОМ */
+.planet-system {
+  position: absolute;
+  top: 12%;
+  right: 10%;
+  width: 160px;
+  height: 160px;
+}
+
+.planet {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle at 30% 30%, #ff6b9d, #c44569);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255, 107, 157, 0.5);
+  animation: planetGlow 4s ease-in-out infinite alternate;
+}
+
+.planet::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  width: 30px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+.planet::after {
+  content: '';
+  position: absolute;
+  top: 80px;
+  left: 60px;
+  width: 20px;
+  height: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+.planet-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 230px;
+  height: 55px;
+  border: 6px solid rgba(255, 214, 232, 0.65);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  box-shadow: 0 0 12px rgba(255, 180, 210, 0.4);
+  pointer-events: none;
+}
+
+.moon-orbit {
+  position: absolute;
+  top: -35px;
+  left: -35px;
+  width: 220px;
+  height: 220px;
+  animation: moonSpin 10s linear infinite;
+  pointer-events: none;
+}
+
+.moon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 35%, #f5f5f5, #9e9e9e);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes planetGlow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 40px rgba(255, 107, 157, 0.5);
+  }
+  100% {
+    transform: scale(1.04);
+    box-shadow: 0 0 65px rgba(255, 107, 157, 0.85);
+  }
+}
+
+@keyframes moonSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ПОВЕРХНОСТЬ ПЛАНЕТЫ С КРАТЕРАМИ */
+.surface {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(to bottom, #4a1e6b, #2d1245);
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+}
+
+.crater {
+  position: absolute;
+  background: radial-gradient(circle at 40% 40%, #3a1555, #1a0a2e);
+  border-radius: 50%;
+  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.crater-1 { width: 80px; height: 40px; bottom: 20%; left: 10%; }
+.crater-2 { width: 60px; height: 30px; bottom: 15%; left: 40%; }
+.crater-3 { width: 100px; height: 50px; bottom: 25%; right: 16%; }
+.crater-4 { width: 50px; height: 25px; bottom: 10%; right: 40%; }
+
+/* НОВЫЙ ОБЪЕКТ: КОСМИЧЕСКИЙ КОСТЁР */
+.campfire {
+  position: absolute;
+  bottom: 42%;
+  left: 55%;
+  width: 70px;
+  height: 70px;
+}
+
+.log {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 50px;
+  height: 12px;
+  background: #5c3317;
+  border-radius: 6px;
+}
+
+.log-1 { transform: rotate(15deg); }
+.log-2 { transform: rotate(-15deg); }
+
+.flame {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 50% 50% 20% 20%;
+}
+
+.flame-outer {
+  width: 34px;
+  height: 48px;
+  margin-left: -17px;
+  background: radial-gradient(circle at 50% 70%, #ffeb3b, #ff5722);
+  box-shadow: 0 0 25px rgba(255, 87, 34, 0.8);
+  animation: flameFlicker 0.6s ease-in-out infinite alternate;
+}
+
+.flame-inner {
+  width: 18px;
+  height: 28px;
+  margin-left: -9px;
+  background: #fff59d;
+  animation: flameFlicker 0.4s ease-in-out infinite alternate-reverse;
+}
+
+.spark {
+  position: absolute;
+  bottom: 35px;
+  left: 34px;
+  width: 5px;
+  height: 5px;
+  background: #ffd54f;
+  border-radius: 50%;
+  animation: sparkRise 1.8s ease-out infinite;
+}
+
+.spark-1 { animation-delay: 0s; }
+.spark-2 { left: 26px; animation-delay: 0.6s; }
+.spark-3 { left: 42px; animation-delay: 1.2s; }
+
+@keyframes flameFlicker {
+  0% { transform: scaleY(0.9) skewX(-4deg); }
+  100% { transform: scaleY(1.15) skewX(4deg); }
+}
+
+@keyframes sparkRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-55px) translateX(8px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* НЛО И ЛУЧ (ИЗМЕНЁННАЯ ТРАЕКТОРИЯ ПО КРИВОЙ) */
+.ufo {
+  position: absolute;
+  top: 16%;
+  left: 16%;
+  width: 180px;
+  height: 100px;
+  z-index: 3;
+  animation: ufoPatrol 8s ease-in-out infinite;
+}
+
+.ufo:hover .beam {
+  opacity: 1;
+  filter: brightness(1.35);
+}
+
+.ufo-body {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 50px;
+  background: linear-gradient(to bottom, #d0d7de, #768390);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.ufo-dome {
+  position: absolute;
+  bottom: 30px;
+  left: 55px;
+  width: 70px;
+  height: 50px;
+  background: linear-gradient(to bottom, #87CEEB, #4682B4);
+  border-radius: 50% 50% 20% 20%;
+  opacity: 0.85;
+}
+
+.ufo-light {
+  position: absolute;
+  bottom: 15px;
+  width: 12px;
+  height: 12px;
+  background: #ffeb3b;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffeb3b;
+  animation: ufoBlink 0.7s ease-in-out infinite alternate;
+}
+
+.ufo-light-1 { left: 20px; animation-delay: 0s; }
+.ufo-light-2 { left: 62px; animation-delay: 0.2s; }
+.ufo-light-3 { left: 105px; animation-delay: 0.4s; }
+.ufo-light-4 { left: 148px; animation-delay: 0.6s; }
+
+.beam {
+  position: absolute;
+  top: 85px;
+  left: 40px;
+  width: 100px;
+  height: 320px;
+  background: linear-gradient(to bottom, rgba(0, 255, 130, 0.65), rgba(0, 255, 130, 0));
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transform-origin: top center;
+  animation: beamPulse 3s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes ufoPatrol {
+  0%   { transform: translate(0, 0) rotate(-3deg); }
+  25%  { transform: translate(110px, -25px) rotate(4deg); }
+  50%  { transform: translate(210px, 10px) rotate(-2deg); }
+  75%  { transform: translate(100px, 30px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(-3deg); }
+}
+
+@keyframes ufoBlink {
+  0% { opacity: 0.25; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes beamPulse {
+  0% {
+    transform: rotate(-18deg) scaleX(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(18deg) scaleX(1.15);
+    opacity: 0.95;
+  }
+}
+
+/* НОВЫЙ ОБЪЕКТ: ЭНЕРГЕТИЧЕСКИЙ КРИСТАЛЛ В ЗОНЕ ЛУЧА */
+.abducted-crystal {
+  position: absolute;
+  bottom: 24%;
+  left: 28%;
+  width: 26px;
+  height: 40px;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9);
+  clip-path: polygon(50% 0%, 100% 35%, 50% 100%, 0% 35%);
+  box-shadow: 0 0 18px #00f5d4;
+  animation: crystalAbduct 5s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes crystalAbduct {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-210px) rotate(360deg) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-240px) rotate(420deg) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* НОВЫЙ ОБЪЕКТ: РОБОТ-ДРОН */
+.drone {
+  position: absolute;
+  top: 46%;
+  left: 10%;
+  width: 56px;
+  height: 44px;
+  z-index: 4;
+  animation: droneFly 7s ease-in-out infinite;
+}
+
+.drone-antenna {
+  position: absolute;
+  top: -12px;
+  left: 26px;
+  width: 4px;
+  height: 14px;
+  background: #b0bec5;
+}
+
+.drone-antenna::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -3px;
+  width: 10px;
+  height: 10px;
+  background: #ff5252;
+  border-radius: 50%;
+  animation: ufoBlink 0.5s infinite alternate;
+}
+
+.drone-body {
+  width: 56px;
+  height: 36px;
+  background: linear-gradient(to bottom, #eceff1, #90a4ae);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.drone-eye {
+  width: 18px;
+  height: 18px;
+  background: #00e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.drone-thruster {
+  position: absolute;
+  bottom: -6px;
+  left: 20px;
+  width: 16px;
+  height: 10px;
+  background: linear-gradient(to bottom, #ff9800, transparent);
+  border-radius: 0 0 50% 50%;
+  animation: flameFlicker 0.25s infinite alternate;
+}
+
+@keyframes droneFly {
+  0%   { transform: translate(0, 0); }
+  30%  { transform: translate(220px, -40px); }
+  65%  { transform: translate(340px, 25px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ИНОПЛАНЕТЯНИН (НОВОЕ ПОВЕДЕНИЕ: ПРЫЖКИ, МОРГАНИЕ, ОБЕ РУКИ) */
+.alien {
+  position: absolute;
+  bottom: 24%;
+  right: 20%;
+  width: 120px;
+  height: 180px;
+  z-index: 4;
+  transform-origin: bottom center;
+  animation: alienHop 2.2s ease-in-out infinite;
+}
+
+.alien:hover {
+  animation-duration: 0.9s;
+}
+
+.alien-head {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 80px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #7fff00, #32cd32);
+  border-radius: 50% 50% 45% 45%;
+}
+
+.alien-eye {
+  position: absolute;
+  top: 20px;
+  width: 24px;
+  height: 28px;
+  background: black;
+  border-radius: 50%;
+  animation: alienBlink 4s ease-in-out infinite;
+}
+
+.alien-eye::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+
+.alien-eye-left { left: 14px; }
+.alien-eye-right { right: 14px; }
+
+.alien-mouth {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 22px;
+  height: 10px;
+  margin-left: -11px;
+  border-bottom: 3px solid #145a14;
+  border-radius: 0 0 12px 12px;
+}
+
+.alien-antenna {
+  position: absolute;
+  top: -15px;
+  width: 4px;
+  height: 20px;
+  background: #32cd32;
+}
+
+.alien-antenna::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  width: 12px;
+  height: 12px;
+  background: #ff69b4;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ff69b4;
+  animation: antennaGlow 1.5s ease-in-out infinite alternate;
+}
+
+.antenna-left { left: 30px; transform: rotate(-20deg); }
+.antenna-right { right: 30px; transform: rotate(20deg); }
+
+.alien-body {
+  position: absolute;
+  top: 60px;
+  left: 30px;
+  width: 60px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #7fff00, #228b22);
+  border-radius: 40% 40% 50% 50%;
+}
+
+.alien-leg {
+  position: absolute;
+  bottom: 0;
+  width: 15px;
+  height: 40px;
+  background: #228b22;
+  border-radius: 50%;
+}
+
+.alien-leg-left { left: 35px; }
+.alien-leg-right { right: 35px; }
+
+.alien-arm {
+  position: absolute;
+  top: 70px;
+  width: 12px;
+  height: 50px;
+  background: #32cd32;
+  border-radius: 10px;
+  transform-origin: top center;
+}
+
+.alien-arm-left {
+  left: 15px;
+  animation: armWaveLeft 1.2s ease-in-out infinite alternate;
+}
+
+.alien-arm-right {
+  right: 15px;
+  animation: armWaveRight 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes alienHop {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-22px) rotate(3deg); }
+}
+
+@keyframes alienBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes antennaGlow {
+  0% { background: #ff69b4; box-shadow: 0 0 8px #ff69b4; }
+  100% { background: #00f5d4; box-shadow: 0 0 16px #00f5d4; }
+}
+
+@keyframes armWaveLeft {
+  0% { transform: rotate(20deg); }
+  100% { transform: rotate(75deg); }
+}
+
+@keyframes armWaveRight {
+  0% { transform: rotate(-20deg); }
+  100% { transform: rotate(-70deg); }
+}
+
+/* ЛЕТАЮЩАЯ ЕДА: ЭЛЛИПТИЧЕСКАЯ ОРБИТА ВОКРУГ ИНОПЛАНЕТЯНИНА */
+.food-orbit {
+  position: absolute;
+  bottom: 27%;
+  right: 16%;
+  width: 210px;
+  height: 110px;
+  animation: orbitRotate 6s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.food {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  animation: counterSpin 6s linear infinite;
+}
+
+.bun-top {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 20px;
+  background: linear-gradient(to bottom, #d2691e, #8b4513);
+  border-radius: 30px 30px 5px 5px;
+}
+
+.bun-top::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 10px;
+  width: 5px;
+  height: 5px;
+  background: #f5deb3;
+  border-radius: 50%;
+  box-shadow: 15px 0 0 #f5deb3, 30px 5px 0 #f5deb3;
+}
+
+.lettuce {
+  position: absolute;
+  top: 18px;
+  width: 60px;
+  height: 8px;
+  background: #32cd32;
+  border-radius: 5px;
+}
+
+.patty {
+  position: absolute;
+  top: 25px;
+  width: 60px;
+  height: 12px;
+  background: #5c3317;
+  border-radius: 3px;
+}
+
+.bun-bottom {
+  position: absolute;
+  top: 36px;
+  width: 60px;
+  height: 18px;
+  background: linear-gradient(to bottom, #8b4513, #654321);
+  border-radius: 5px 5px 20px 20px;
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* НОВЫЙ ОБЪЕКТ: КОСМИЧЕСКИЙ ПОНЧИК */
+.donut {
+  position: absolute;
+  bottom: 42%;
+  right: 36%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #d99b52;
+  box-shadow: inset 0 0 0 11px #d99b52;
+  animation: donutFloat 4.5s ease-in-out infinite alternate;
+  z-index: 5;
+}
+
+.donut::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  background: #1f1949;
+  border-radius: 50%;
+}
+
+.donut-glaze {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 9px solid #ff69b4;
+}
+
+@keyframes donutFloat {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-35px, -35px) rotate(180deg);
+  }
+  100% {
+    transform: translate(20px, -60px) rotate(360deg);
+  }
+}
+
